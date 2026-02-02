@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMAL STORE | MC Network</title>
+    <script src="https://www.paypal.com/sdk/js?client-id=AY9cjKW9uJqtsEJeZ6VyY6S-feyCF_30R-DFGd3FH-Ccznh8IXE9lek4MlUTIVWKMkrt0l7-TEgUMYJa&currency=USD&components=buttons,funding-eligibility"></script>
+    <style>
+        :root { --accent: #00ff88; --bg: #0d0d0d; --card: #161b22; }
+        body { font-family: sans-serif; background: var(--bg); color: white; margin: 0; text-align: center; }
+        #welcome { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .header { background: #1a1a1a; padding: 40px; border-bottom: 3px solid var(--accent); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .card { background: var(--card); padding: 20px; border-radius: 10px; border: 1px solid #333; }
+        .btn { background: var(--accent); color: #000; border: none; padding: 10px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        #payment-modal { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:#222; padding:30px; border:2px solid var(--accent); z-index:200; width:300px; border-radius:15px; }
+        .wsp { position:fixed; bottom:20px; right:20px; background:#25d366; color:white; padding:15px; border-radius:50%; text-decoration:none; font-size:25px; }
+    </style>
+</head>
+<body>
+
+<div id="welcome">
+    <h1>⚔️ SMAL EMPIRE</h1>
+    <button class="btn" style="width:200px" onclick="document.getElementById('welcome').style.display='none'">ENTRAR A LA TIENDA</button>
+</div>
+
+<div class="header">
+    <h1>TIENDA OFICIAL</h1>
+    <select id="mod" style="padding:10px; background:#000; color:var(--accent); border:1px solid var(--accent);">
+        <option>Clashbox</option>
+        <option>BajoBox</option>
+        <option>Andbox</option>
+    </select>
+</div>
+
+<div class="grid">
+    <div class="card"><h3>4to Kit</h3><p>$1.00</p><button class="btn" onclick="pay('4to Kit', 1.00)">COMPRAR</button></div>
+    <div class="card"><h3>3er Kit</h3><p>$1.25</p><button class="btn" onclick="pay('3er Kit', 1.25)">COMPRAR</button></div>
+    <div class="card"><h3>2do Kit</h3><p>$1.50</p><button class="btn" onclick="pay('2do Kit', 1.50)">COMPRAR</button></div>
+    <div class="card" style="border-color:var(--accent)"><h3>1er Kit</h3><p>$2.00</p><button class="btn" onclick="pay('1er Kit', 2.00)">COMPRAR</button></div>
+    <div class="card" style="border-color:gold"><h3>Shulker Notch</h3><p>$5.00</p><button class="btn" style="background:gold" onclick="pay('Shulker Notch', 5.00)">COMPRAR</button></div>
+</div>
+
+<div id="payment-modal">
+    <h3 id="p-name"></h3>
+    <div id="paypal-button-container"></div>
+    <button onclick="document.getElementById('payment-modal').style.display='none'" style="background:none; color:red; border:none; cursor:pointer; margin-top:10px;">Cerrar</button>
+</div>
+
+<a href="https://wa.me/593987749885" class="wsp" target="_blank">💬</a>
+
+<script>
+    let t = 0; let n = "";
+    function pay(name, price) {
+        n = name + " [" + document.getElementById('mod').value + "]";
+        t = price;
+        document.getElementById('p-name').innerText = n;
+        document.getElementById('payment-modal').style.display = 'block';
+        render();
+    }
+    function render() {
+        document.getElementById('paypal-button-container').innerHTML = "";
+        paypal.Buttons({
+            createOrder: (d, a) => { return a.order.create({ purchase_units: [{ amount: { value: t } }] }); },
+            onApprove: (d, a) => { return a.order.capture().then(det => {
+                alert('Pago exitoso!');
+                window.location.href = `mailto:gancinomaikel@gmail.com?subject=VENTA&body=${n} por $${t}`;
+            });}
+        }).render('#paypal-button-container');
+    }
+</script>
+</body>
+</html>
